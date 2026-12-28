@@ -1,3 +1,4 @@
-discord.py
-requests
+discord.py>=2.4,<3
 python-dotenv
+# Always the latest version on GitHub: the one on PyPI may be older
+andaluh @ https://github.com/andalugeeks/andaluh-py/archive/refs/heads/master.tar.gz
