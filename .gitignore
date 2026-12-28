@@ -1,5 +1,9 @@
 # Virtualenv
-.env
+.venv/
 
 # Bot secrets
-./app/.env
+.env
+
+# Python
+__pycache__/
+.pytest_cache/

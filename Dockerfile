@@ -1,28 +1,17 @@
-FROM python:3.111
+FROM python:3.13-slim
 
 LABEL maintainer="felixonta@gmail.com"
 
-RUN apt-get update
-RUN apt-get install -y --no-install-recommends \
-        libatlas-base-dev gfortran nginx supervisor
-
-RUN pip install uwsgi
-
-COPY ./requirements.txt /project/requirements.txt
-RUN pip install -r /project/requirements.txt
-
-RUN useradd --no-create-home nginx
-
-RUN rm /etc/nginx/sites-enabled/default
-RUN rm -r /root/.cache
-
-COPY nginx.conf /etc/nginx/
-COPY site-nginx.conf /etc/nginx/conf.d/
-COPY uwsgi.ini /etc/uwsgi/
-COPY supervisord.conf /etc/
-
-COPY app /project/app
+ENV PYTHONUNBUFFERED=1
 
 WORKDIR /project
 
-CMD ["/usr/bin/supervisord"]
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY app app
+
+RUN useradd --no-create-home andaluh
+USER andaluh
+
+CMD ["python", "app/andaluhbot.py"]
